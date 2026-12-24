@@ -9,7 +9,7 @@ import { RefObject, useCallback, useEffect, useRef, useState } from 'react';
 // between the content and the panel's wall. The styles are under "Scroll rail" in globals.css.
 
 interface ScrollRailProps {
-  targetRef: RefObject<HTMLElement>;
+  targetRef: RefObject<HTMLElement | null>;
   // re-measures when the panel swaps its contents
   resetKey?: string;
 }
