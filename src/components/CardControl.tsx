@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { type JSX, useEffect, useRef, useState } from 'react';
 
 // The round control in a card's bottom-right corner. It is one element everywhere, with the same traits:
 //   look   - a neutral circle with the accent-coloured glyph

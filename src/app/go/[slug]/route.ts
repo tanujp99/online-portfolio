@@ -51,8 +51,9 @@ async function isUp(url: string): Promise<boolean> {
   }
 }
 
-export async function GET(request: Request, { params }: { params: { slug: string } }) {
-  const destination = findDestination(params.slug);
+export async function GET(request: Request, { params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const destination = findDestination(slug);
   if (!destination) {
     return new Response('Not found', { status: 404 });
   }
@@ -66,7 +67,7 @@ export async function GET(request: Request, { params }: { params: { slug: string
     });
   }
 
-  return new Response(unavailablePage(destination, params.slug, Boolean(target)), {
+  return new Response(unavailablePage(destination, slug, Boolean(target)), {
     status: 503,
     headers: {
       'Content-Type': 'text/html; charset=utf-8',

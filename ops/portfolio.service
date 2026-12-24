@@ -1,0 +1,24 @@
+# /etc/systemd/system/portfolio.service on aviary.
+[Unit]
+Description=tanujp.com
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=portfolio
+WorkingDirectory=/srv/portfolio/app
+Environment=NODE_ENV=production
+Environment=NEXT_TELEMETRY_DISABLED=1
+ExecStart=/usr/bin/node node_modules/next/dist/bin/next start -H 127.0.0.1 -p 3001
+Restart=always
+RestartSec=5
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+# Next keeps resized images here.
+ReadWritePaths=/srv/portfolio/app/.next/cache
+
+[Install]
+WantedBy=multi-user.target
