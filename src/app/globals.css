@@ -39,6 +39,10 @@
   --border-color: #e0e0e3; /* grey-300 */
   --button-bg: #f0f1f4; /* New button/navbar pill color */
 
+  /* LinkedIn's own blue, the same in both themes, and a lighter one for small text on dark */
+  --linkedin-blue: #0077B5;
+  --linkedin-blue-light: #4ba3d9;
+
   /* Centralized Shadow Variables */
   --shadow-card: -10px -10px 30px 0 #fcfcff, 10px 10px 30px 0 #b8bccc66;
   --shadow-panel: 

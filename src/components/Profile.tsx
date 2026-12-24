@@ -273,7 +273,7 @@ export default function Profile() {
           <div className="max-w-4xl mx-auto">
               <div className="backdrop-blur-md rounded-card p-3 sm:p-4 shadow-panel">
                 <div className="flex items-center gap-3 mb-6 text-center justify-center">
-                <FaLinkedin className="text-2xl text-[#0077B5]" />
+                <FaLinkedin className="text-2xl text-[var(--linkedin-blue)]" />
                 <h2 className="text-xl font-semibold text-neutral-900 dark:text-white  text-center">
                   Testimonials
                 </h2>
@@ -310,7 +310,7 @@ export default function Profile() {
                               title={`View ${testimonial.name} on LinkedIn`}
                               onClick={(e) => e.stopPropagation()}
                             >
-                              <div className="w-12 h-12 rounded-full overflow-hidden bg-gradient-to-br from-light-accent to-light-accent/70 dark:from-dark-accent dark:to-dark-accent/70 flex items-center justify-center group-hover:ring-2 group-hover:ring-[#0077B5] transition">
+                              <div className="w-12 h-12 rounded-full overflow-hidden bg-gradient-to-br from-light-accent to-light-accent/70 dark:from-dark-accent dark:to-dark-accent/70 flex items-center justify-center group-hover:ring-2 group-hover:ring-[color:var(--linkedin-blue)] transition">
                                 {testimonial.profileImagePath ? (
                                   <Image
                                     src={require(`@/data/images/${testimonial.profileImagePath}`)}
@@ -331,7 +331,7 @@ export default function Profile() {
                                 href={testimonial.linkedinUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="font-semibold text-neutral-900 dark:text-white hover:text-[#0077B5] dark:hover:text-[#0077B5] transition"
+                                className="font-semibold text-neutral-900 dark:text-white hover:text-[var(--linkedin-blue)] dark:hover:text-[var(--linkedin-blue)] transition"
                                 title={`View ${testimonial.name} on LinkedIn`}
                                 onClick={(e) => e.stopPropagation()}
                               >
@@ -352,7 +352,7 @@ export default function Profile() {
                             rel="noopener noreferrer"
                             onClick={(e) => e.stopPropagation()}
                             title="Read it on LinkedIn"
-                            className="shrink-0 self-start ml-[60px] sm:ml-0 inline-flex items-center gap-1.5 text-xs text-neutral-500 dark:text-gray-400 hover:text-[#0077B5] dark:hover:text-[#4ba3d9] transition-colors"
+                            className="shrink-0 self-start ml-[60px] sm:ml-0 inline-flex items-center gap-1.5 text-xs text-neutral-500 dark:text-gray-400 hover:text-[var(--linkedin-blue)] dark:hover:text-[var(--linkedin-blue-light)] transition-colors"
                           >
                             <FaLinkedin className="w-3.5 h-3.5" />
                             {testimonial.date}
@@ -394,7 +394,7 @@ export default function Profile() {
                   href="https://www.linkedin.com/in/tanujp/details/recommendations/?detailScreenTabIndex=0"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 bg-[#0077B5] text-white rounded-full hover:bg-[#0077B5]/90 transition-colors font-medium"
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-[var(--linkedin-blue)] text-white rounded-full hover:bg-[color-mix(in_srgb,var(--linkedin-blue)_90%,transparent)] transition-colors font-medium"
                 >
                   <FaLinkedin />
                   View All Recommendations on LinkedIn
