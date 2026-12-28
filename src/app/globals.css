@@ -83,7 +83,7 @@
      chip-accent - the same, in the accent tint (project tags)
      pill-button - a clickable pill in the accent colour, for the main action
      pill-link   - a clickable pill on the raised surface colour, for secondary actions; fills with the accent on hover
-     Both buttons sit slightly raised and lift a touch on hover. */
+     Both buttons sit slightly raised, and stay at that height under the pointer. */
   .chip {
     @apply inline-flex items-center px-3 py-1 rounded-full text-xs sm:text-sm font-medium bg-black/[0.06] dark:bg-white/[0.08] text-neutral-700 dark:text-gray-300;
   }
@@ -94,7 +94,7 @@
 
   .pill-button,
   .pill-link {
-    @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium shadow-sm transition-all duration-200 hover:shadow-md hover:-translate-y-px;
+    @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium shadow-sm transition-colors duration-200;
   }
 
   .pill-button {
@@ -390,9 +390,6 @@ html.dark {
   }
 }
 
-.scroll-host {
-  scrollbar-width: none;
-}
 .scroll-host::-webkit-scrollbar {
   display: none;
 }
@@ -449,36 +446,24 @@ html.dark {
   );
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
+/* Every bar but the rail is flat, with arrows, on the colour under it. One that stands on its own takes the
+   accent; one inside something that already scrolls (the box, a dialog) takes the grey. */
+:root {
+  scrollbar-color: #c30b4e transparent; /* light-accent */
 }
-
-::-webkit-scrollbar-track {
-  background: var(--background);
-  border-radius: 4px;
+html.dark {
+  scrollbar-color: #ff90e8 transparent;
 }
-
-/* Light mode scrollbar thumb */
-::-webkit-scrollbar-thumb {
-  background: #C30B4E; /* light-accent */
-  border-radius: 4px;
+* {
+  scrollbar-width: thin;
 }
-::-webkit-scrollbar-thumb:hover {
-  background: #a30b3a; /* slightly darker red */
+.scroll-host,
+dialog > *,
+.custom-scrollbar {
+  scrollbar-color: color-mix(in srgb, var(--foreground) 35%, transparent) transparent;
 }
-
-/* Dark mode scrollbar thumb */
-html.dark ::-webkit-scrollbar-thumb {
-  background: #FF90E8;
-}
-html.dark ::-webkit-scrollbar-thumb:hover {
-  background: #ff6edf;
-}
-
-html.dark ::-webkit-scrollbar-track {
-  background: var(--background);
-  border-radius: 4px;
+.scroll-host {
+  scrollbar-width: none;
 }
 
 /* Responsive text scaling */
@@ -502,32 +487,6 @@ html.dark ::-webkit-scrollbar-track {
   }
 }
 
-/* Custom Scrollbar Styles */
-.custom-scrollbar::-webkit-scrollbar {
-  height: 8px;
-  width: 8px;
-}
-
-.custom-scrollbar::-webkit-scrollbar-track {
-  background: var(--card-bg);
-  border-radius: 4px;
-}
-
-.custom-scrollbar::-webkit-scrollbar-thumb {
-  background: var(--border-color);
-  border-radius: 4px;
-  border: 2px solid var(--card-bg);
-}
-
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: var(--foreground);
-}
-
-/* Firefox scrollbar styles */
-.custom-scrollbar {
-  scrollbar-width: thin;
-  scrollbar-color: var(--border-color) var(--card-bg);
-}
 /* Project trading cards: pure CSS 3D flip + pointer tilt */
 .flip-card {
   --rx: 0deg;
