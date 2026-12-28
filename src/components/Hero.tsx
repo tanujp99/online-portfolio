@@ -58,7 +58,7 @@ export default function Hero() {
                 href={social.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center px-[clamp(8px,3vw,12px)] sm:px-4 py-[clamp(6px,2vw,8px)] sm:py-2 rounded-full bg-[var(--card-bg)] text-[var(--foreground)] hover:bg-light-accent hover:text-white dark:hover:bg-dark-accent dark:hover:text-white font-medium text-xs sm:text-sm md:text-base shadow-sm transition-all duration-200 border border-[var(--border-color)] hover:shadow-md"
+                className="inline-flex items-center px-[clamp(8px,3vw,12px)] sm:px-4 py-[clamp(6px,2vw,8px)] sm:py-2 rounded-full bg-[var(--card-bg)] text-[var(--foreground)] hover:bg-light-accent hover:text-white dark:hover:bg-dark-accent dark:hover:text-white font-medium text-xs sm:text-sm md:text-base shadow-sm transition-all duration-200 border border-[var(--border-color)]"
               >
                 <svg
                   className={`w-[clamp(16px,5vw,20px)] h-[clamp(16px,5vw,20px)] sm:w-5 sm:h-5 ${idx < 3 ? 'mr-0 sm:mr-1' : 'mr-1'}`}
@@ -79,7 +79,7 @@ export default function Hero() {
             <a
               href="/data/Tanuj_Palaspagar-resume.pdf"
               download
-              className="inline-flex items-center px-[clamp(10px,4vw,16px)] sm:px-4 py-[clamp(4px,1.5vw,6px)] sm:py-1.5 rounded-full bg-light-accent/20 text-light-accent font-semibold text-[length:clamp(12px,3.5vw,1rem)] sm:text-base shadow-sm transition-all duration-200 border-none hover:bg-light-accent hover:text-white dark:bg-dark-accent/20 dark:text-dark-accent dark:hover:bg-dark-accent dark:hover:text-white hover:shadow-md"
+              className="inline-flex items-center px-[clamp(10px,4vw,16px)] sm:px-4 py-[clamp(4px,1.5vw,6px)] sm:py-1.5 rounded-full bg-light-accent/20 text-light-accent font-semibold text-[length:clamp(12px,3.5vw,1rem)] sm:text-base shadow-sm transition-all duration-200 border-none hover:bg-light-accent hover:text-white dark:bg-dark-accent/20 dark:text-dark-accent dark:hover:bg-dark-accent dark:hover:text-white"
               target="_blank"
               rel="noopener noreferrer"
             >
