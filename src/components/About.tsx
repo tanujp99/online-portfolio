@@ -177,6 +177,11 @@ export default function About() {
             </div>
           </Reveal>
         </div>
+        <div className="mt-6 text-center">
+          <a href="https://fineprint.tanujp.com/portfolio/privacy" target="_blank" rel="noopener noreferrer" className="pill-link">
+            Privacy
+          </a>
+        </div>
       </div>
     </section>
   );
