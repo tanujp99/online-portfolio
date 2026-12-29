@@ -3,6 +3,7 @@ import './globals.css'
 import Hero from '@/components/Hero';
 import ContentWrapper from '@/components/ContentWrapper';
 import ThemeSwitcher from '@/components/ThemeSwitcher';
+import Visits from '@/components/Visits';
 import { ThemeProvider } from '../context/ThemeContext';
 
 // Bricolage Grotesque font configuration
@@ -41,6 +42,7 @@ export default function RootLayout({
       <body className={`${bricolageGrotesque.className} font-expanded bg-[var(--background)] text-[var(--foreground)] h-full overflow-hidden antialiased`}>
         <ThemeProvider>
           <ThemeSwitcher />
+          <Visits />
           
           {/* Mobile Layout (Portrait) - Refined spacing */}
           <div className="block lg:hidden h-full flex flex-col overflow-hidden">
